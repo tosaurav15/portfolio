@@ -155,7 +155,7 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
   const visH = () => 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const zY = () => (0.5 - (zone.top + zone.bottom) / 2 / Math.max(1, vh)) * visH();
   const zK = (w, h) => Math.min((visH() * camera.aspect * 0.94) / w, (Math.max(80, zone.bottom - zone.top) / Math.max(1, vh)) * visH() * 0.92 / h);
-  const fitK = () => small ? 1 : clamp((2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * 0.56) / 8, 0.85, 1.3);
+  const fitK = () => small ? 1 : clamp((2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect * 0.56) / 8, 0.5, 1.3);
   const smoothTo = (o, key, target, dt, rate = 0.004) => { o[key] += (target - o[key]) * (reduce ? 1 : 1 - Math.pow(rate, dt)); return o[key]; };
 
   function laptop(screens) {
@@ -199,10 +199,10 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
     const links = cards.slice(1).map((cd, i) => { const m = seg(gm(), 0.028); tilt.add(m); return { m, a: cards[i], b: cd }; });
     const dots = cards.map(() => { const m = new THREE.Mesh(new THREE.CircleGeometry(0.055, 20), gm()); tilt.add(m); return m; });
     return { root, kind: "board", update(c, dt) {
-      const gather = easeOut(span(-0.08, 0.2, c)), leave = ease(span(1.05, 1.62, c));
+      const gather = easeOut(span(-0.36, 0.06, c)), leave = ease(span(1.0, 1.46, c));
       const n1 = cards.length, pos = clamp(span(0.1, 0.95, c) * n1, 0, n1 - 0.0001), idx = Math.floor(pos);
       root.position.set(small ? 0 : -0.55, (small ? zY() : -0.05) + (1 - gather) * -1.2 + leave * 1.2, (1 - gather) * -2);
-      root.scale.setScalar(small ? zK(7.9, 4.4) : 1.0 * fitK());
+      root.scale.setScalar(small ? zK(7.9, 4.4) : 0.9 * fitK());
       tilt.rotation.set(-0.42 - leave * 0.6 - sm.y * 0.05, -0.32 + sm.x * 0.08, 0.04);
       boardMat.opacity = gather * (1 - leave);
       const act = cards[idx];
@@ -225,7 +225,7 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
         l.m.material.opacity = d > 0 ? 1 : 0;
       });
       dots.forEach((m, i) => { const cd = cards[i]; m.position.set(cd.g.position.x - CW / 2 - 0.02, cd.g.position.y, cd.g.position.z + 0.04); m.material.opacity = gather * (1 - leave); });
-      root.visible = c > -0.1 && c < 1.7;
+      root.visible = c > -0.4 && c < 1.5;
       root.updateMatrixWorld(true);
       return { rect: project(act.scr, new THREE.Vector3(), act.w, act.h), idx, n: n1, vis: gather * (1 - leave) * clamp(c * 5 + 0.5) };
     } };
@@ -243,35 +243,41 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
     });
     const n = layers.length;
     const edge = new THREE.Mesh(new THREE.PlaneGeometry(W + 0.5, 0.035), gm()); tilt.add(edge);
+    /* the screen being shown floats clear above the stack and changes in place, so no screen ever cuts through another */
+    const show = new THREE.Group(); root.add(show);
+    show.add(new THREE.Mesh(new RoundedBoxGeometry(W, H, 0.05, 3, 0.025), M.panel));
+    const shots = layers.map((L, j) => { const m = screenMat(L.mat.map, 0); const p = new THREE.Mesh(roundedPlane(W - 0.07, H - 0.07, 0.03), m); p.position.z = 0.027 + j * 0.0004; p.renderOrder = 20 + j; show.add(p); return { m, p, on: 0 }; });
     return { root, kind: "stack", update(c, dt) {
-      const enter = easeOut(span(-0.5, 0.12, c)), leave = ease(span(1.05, 1.62, c));
+      const enter = easeOut(span(-0.44, 0.1, c)), leave = ease(span(1.0, 1.46, c));
       const darkP = span(0.64, 0.92, c);
       const pos = clamp(span(0.1, 0.62, c) * n, 0, n - 0.0001), idx = c < 0.63 ? Math.floor(pos) : n;
-      root.position.set(small ? -0.3 * zK(5.2, 5.0) : -0.45, (small ? zY() : -0.5) + leave * 1.4, 0);
-      root.scale.setScalar((small ? zK(5.2, 5.0) : 1.08 * fitK()) * (1 - leave * 0.35));
+      const k = small ? zK(4.6, 5.7) : 0.98 * fitK();
+      const up = ease(span(0.02, 0.12, c)) * (1 - ease(span(0.6, 0.68, c)));
+      root.position.set(small ? -0.1 * k : -0.35, (small ? zY() : -0.2) - up * 1.02 * k + leave * 1.4, 0);
+      root.scale.setScalar(k * (1 - leave * 0.35));
       tilt.rotation.set(-1.02 + span(0.64, 0.8, c) * 0.25 - sm.y * 0.05, 0, -0.55 + sm.x * 0.06);
-      const spread = easeOut(span(-0.1, 0.18, c)) * (1 - span(0.66, 0.85, c) * 0.55) * (1 - leave);
-      const gap = 0.12 + 0.42 * spread;
+      const spread = easeOut(span(-0.1, 0.18, c)) * (1 - leave);
+      const gap = 0.12 + (0.04 + 0.2 * (1 - up)) * spread;
       layers.forEach((L, j) => {
-        const e = easeOut(span(-0.5 + j * 0.035, 0.05 + j * 0.035, c));
-        const o = smoothTo(L, "out", j === idx && c >= 0.08 ? 1 : 0, dt);
+        const e = easeOut(span(-0.44 + j * 0.03, 0.0 + j * 0.03, c));
+        const o = smoothTo(L, "out", j === idx && up > 0.2 ? 1 : 0, dt);
         const zz = (j - (n - 1) / 2) * gap;
-        L.holder.position.set(o * 1.25, (1 - e) * -1.2 + o * 0.2, zz * e + o * 0.35);
-        L.holder.rotation.set(o * 0.62, 0, 0);
+        L.holder.position.set(o * 0.32, (1 - e) * -1.2, zz * e);
         const dj = span(j / n * 0.7, j / n * 0.7 + 0.3, darkP);
-        const fade = 1 - span(0.45, 1, leave);
-        L.mat.opacity = clamp(e * 2) * fade * (1 - dj * 0.999);
+        const fade = 1 - span(0.45, 1, leave), rest = 1 - 0.55 * up * (1 - o);
+        L.mat.opacity = clamp(e * 2) * fade * (1 - dj * 0.999) * rest;
         L.dm.opacity = clamp(e * 2) * fade * dj;
         L.g.visible = fade > 0.01 && e > 0.01;
       });
+      show.visible = up > 0.01;
+      show.position.set(0.1, 2.72, 0.6); show.rotation.set(-0.1 - sm.y * 0.05, -0.2 + sm.x * 0.08, 0.015); show.scale.setScalar(Math.max(0.001, up));
+      shots.forEach((q, j) => { smoothTo(q, "on", j === Math.min(idx, n - 1) ? 1 : 0, dt, 0.0004); q.m.opacity = q.on * 1; });
       const sweepZ = ((darkP * 1.2 - 0.1) * n - (n - 1) / 2) * gap;
       edge.position.set(0, -H / 2 - 0.02, sweepZ); edge.rotation.x = Math.PI / 2;
       edge.material.opacity = darkP > 0 && darkP < 1 ? 1 : 0;
-      root.visible = c > -0.55 && c < 1.7;
+      root.visible = c > -0.5 && c < 1.5;
       root.updateMatrixWorld(true);
-      const R = layers[Math.min(idx, n - 1)] ;
-      const top = idx >= n ? layers[n - 1] : R;
-      return { rect: project(top.scr, new THREE.Vector3(), top.w, top.h), idx, n: n + 1, vis: enter * (1 - leave) * (idx >= n ? 0.0 : 1) };
+      return { rect: project(show, new THREE.Vector3(), W, H), idx, n: n + 1, vis: enter * (1 - leave) * (up > 0.9 ? 1 : 0) };
     } };
   }
 
@@ -296,8 +302,8 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
       return { ph, lab, lm, lift: 0, k, on: false };
     });
     return { root, kind: "roles", update(c, dt) {
-      const enter = easeOut(span(-0.5, 0.1, c)), leave = ease(span(1.05, 1.62, c));
-      root.position.set(small ? 0 : -0.5, (small ? zY() + 0.55 * zK(7.2, 5.8) : -0.1) + (1 - enter) * -1.6 + leave * 7, 0);
+      const enter = easeOut(span(-0.44, 0.06, c)), leave = ease(span(1.0, 1.46, c));
+      root.position.set(small ? 0 : -0.5, (small ? zY() + 0.55 * zK(7.2, 5.8) : -0.1) + (1 - enter) * -1.6 + leave * (small ? 12 : 9), 0);
       root.scale.setScalar((small ? zK(7.2, 5.8) : 1.02 * fitK()) * (0.7 + 0.3 * enter));
       web.visible = enter > 0.02;
       web.position.set(0, 1.05, -0.5); web.rotation.set(-0.06 - sm.y * 0.05, -0.22 + sm.x * 0.08, 0);
@@ -306,18 +312,18 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
       const pn = phones.length, pp = clamp(span(0.15, 0.95, c) * pn, 0, pn - 0.0001), idx = Math.floor(pp);
       phones.forEach((P) => {
         const k = P.k, off = k - (pn - 1) / 2;
-        const em = easeOut(span(0.0 + k * 0.05, 0.28 + k * 0.05, c)) * (1 - ease(span(1.0 + (pn - 1 - k) * 0.04, 1.35 + (pn - 1 - k) * 0.04, c)));
+        const em = easeOut(span(0.0 + k * 0.05, 0.28 + k * 0.05, c));
         const L = smoothTo(P, "lift", k === idx && c > 0.12 ? 1 : 0, dt);
         const tx = off * 1.42, ty = -1.5 + Math.abs(off) * 0.14 + L * 0.45, tz = 1.0 - Math.abs(off) * 0.22 + L * 0.75;
         P.ph.position.set(tx * em, 0.95 * (1 - em) + ty * em, -0.7 * (1 - em) + tz * em);
         P.ph.rotation.set(0.04 - sm.y * 0.05, -off * 0.14 - 0.18 + sm.x * 0.08, -off * 0.03 * (1 - L));
         P.ph.scale.setScalar((0.3 + 0.42 * em) * (1 + L * 0.26));
         P.lm.position.set(P.ph.position.x, P.ph.position.y - 1.41 * P.ph.scale.x - 0.24, P.ph.position.z + 0.05);
-        P.lm.material.opacity = em * (0.55 + 0.45 * L);
+        P.lm.material.opacity = em * em * em * (0.55 + 0.45 * L);
         P.lm.rotation.copy(P.ph.rotation); P.lm.rotation.z = 0;
         const on = k === idx && c > 0.12; if (on !== P.on) { P.on = on; P.ph.userData.on = on; P.lab.userData.redraw(dark); }
       });
-      root.visible = c > -0.55 && c < 1.7;
+      root.visible = c > -0.5 && c < 1.5;
       root.updateMatrixWorld(true);
       const A = phones[idx].ph;
       return { rect: project(A, A.userData.screenCenter, ...A.userData.screenSize), idx, n: pn, vis: enter * (1 - leave) * clamp(c * 6) };
@@ -348,9 +354,9 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
       return { m, line, pin, k, anchor: cfg.anchors[k], spot: cfg.spots[k] };
     });
     return { root, kind: "explain", update(c, dt) {
-      const enter = easeOut(span(-0.5, 0.1, c)), leave = ease(span(1.05, 1.62, c));
+      const enter = easeOut(span(-0.44, 0.06, c)), leave = ease(span(1.0, 1.46, c));
       const turn = -0.5 + span(0, 1, c) * 0.35 + sm.x * 0.1;
-      root.position.set(small ? -0.85 * zK(6.8, 4.4) : -1.05, (1 - enter) * -9 + leave * 9 + (small ? zY() - 1.3 * zK(6.8, 4.4) : -1.55 * fitK()), (1 - enter) * -3);
+      root.position.set(small ? -0.85 * zK(6.8, 4.4) : -1.05, (1 - enter) * -9 + leave * (small ? 12 : 9.5) + (small ? zY() - 1.3 * zK(6.8, 4.4) : -1.55 * fitK()), (1 - enter) * -3);
       root.rotation.set(0.34 - sm.y * 0.06, turn, 0); root.scale.setScalar(small ? zK(6.8, 4.4) : 1.12 * fitK());
       const open = easeOut(span(-0.35, 0.18, c));
       root.userData.hinge.rotation.x = (1 - open) * (Math.PI / 2 - 0.02) - open * 0.3;
@@ -365,7 +371,7 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
         const p = N.line.geometry.attributes.position; p.setXYZ(0, sx, sy, 0.012); p.setXYZ(1, N.m.position.x - 1.25 * N.m.scale.x, N.m.position.y, N.m.position.z); p.needsUpdate = true;
         N.line.material.opacity = a;
       });
-      root.visible = c > -0.55 && c < 1.7;
+      root.visible = c > -0.5 && c < 1.5;
       root.updateMatrixWorld(true);
       return { rect: project(lid, root.userData.screenCenter, ...root.userData.screenSize), idx: f > 0.9 ? Math.min(n - 1, idx + 1) : idx, n, vis: enter * (1 - leave) * easeOut(span(-0.2, 0.2, c)) };
     } };
@@ -391,7 +397,7 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
   };
 
   /* ================= sizing ================= */
-  let vw = 1, vh = 1;
+  let vw = 1, vh = 1, heroEdge = 0;
   /* on touch screens the address bar changes innerHeight while scrolling. Size the canvas to the
      largest viewport once and ignore height-only changes, so the scene never jumps or re-renders */
   const lvh = () => { const d = document.createElement("div"); d.style.cssText = "position:fixed;top:0;height:100lvh;width:0;visibility:hidden"; document.body.appendChild(d); const h = d.getBoundingClientRect().height || innerHeight; d.remove(); return Math.max(h, innerHeight); };
@@ -442,7 +448,14 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
     wall.rotation.set(-0.3 + face * 0.22 - sm.y * 0.06 - exit * 0.5, -0.6 + face * 0.4 + sm.x * 0.1, 0.05 - face * 0.05);
     wall.position.set(small ? 0 : 0.2, (small ? 2.2 : 0) + exit * 9 + (S.paused ? 0 : Math.sin(S.t * .5) * .05), -exit * 6);
     const push = ease(span(0.08, 0.6, p)) * (1 - exit);
-    wall.scale.setScalar(1 + push * 0.32);
+    /* the wall keeps to the space beside the headline: its left edge never passes the end of the text,
+       and its size leaves room for the empty slot on the right */
+    if (small) wall.scale.setScalar(1 + push * 0.32);
+    else {
+      const visW = visH() * camera.aspect, left = (heroEdge / vw - 0.71) * visW + 0.4, right = 0.29 * visW;
+      const s = Math.min(1 + push * 0.32, Math.max(0.35, (right - left) / 8.7));
+      wall.scale.setScalar(s); wall.position.x = Math.max(0.2, left + 5.2 * s);
+    }
     wall.updateMatrixWorld();
 
     /* piece: floats in front, travels into the slot, resolves */
@@ -476,9 +489,13 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
     });
 
     /* ---- chapters: each rig follows its case section ---- */
+    /* one chapter on stage at a time: only the one nearest its own middle is drawn, so two sets of
+       screens can never overlap, even when someone jumps down the page */
+    let stage = -1, near = 9;
+    S.casesS.forEach((c, i) => { const d = Math.abs(c - 0.5); if (d < near) { near = d; stage = i; } });
     const states = rigs.map((rg, i) => {
       const c = S.casesS[i];
-      if (!(c > -0.55 && c < 1.7) || exit < 0.5) { rg.root.visible = false; return null; }
+      if (i !== stage || !(c > -0.5 && c < 1.5) || exit < 0.98) { rg.root.visible = false; return null; }
       rg.root.visible = true;
       return rg.update(c, dt);
     });
@@ -496,6 +513,7 @@ export function createWorld(canvas, { reduce = false, small = false, cases = [] 
   return {
     setHero: (v) => { S.hero = v; if (reduce) S.heroS = v; },
     setCase: (i, v) => { S.cases[i] = v; if (reduce) S.casesS[i] = v; },
+    setHeroEdge: (px) => { heroEdge = px; },
     setZone: (top, bottom) => { zone.top = top; zone.bottom = Math.max(top + 140, bottom); },
     setTheme, setPaused: (v) => { S.paused = v; },
     on: (ev, f) => L[ev].push(f),

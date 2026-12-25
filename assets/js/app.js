@@ -8,10 +8,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const small = matchMedia("(max-width: 860px)").matches;
 const { gsap, ScrollTrigger, SplitText, Lenis } = window;
 
-/* show any runtime error on screen while this is a preview */
-const showErr = (m) => { let d = document.getElementById("err"); if (!d) { d = document.createElement("pre"); d.id = "err"; document.body.appendChild(d); } d.textContent += m + "\n"; };
-addEventListener("error", (e) => showErr("Error: " + e.message));
-addEventListener("unhandledrejection", (e) => showErr("Promise: " + (e.reason?.message || e.reason)));
+/* errors go to the console, never onto the page: without the 3D the page is still complete */
+const showErr = (m) => console.warn(m);
 
 if (!gsap || !ScrollTrigger) showErr("GSAP did not load");
 gsap.registerPlugin(ScrollTrigger, SplitText);
@@ -76,6 +74,7 @@ if (canvas && hasGL) {
         sel.style.transform = `translate3d(${x0 - pad}px,${y0 - pad}px,0)`;
         sel.style.width = (x1 - x0 + pad * 2) + "px"; sel.style.height = (y1 - y0 + pad * 2) + "px";
         sel.style.opacity = Math.max(0, pieceVis).toFixed(3);
+        const pt = sel.querySelector(".ps-tag"); if (pt) { const over = x0 - pad + pt.offsetWidth - (innerWidth - 8); pt.style.transform = over > 0 ? `translateX(${-over}px)` : ""; }
         selDim && (selDim.textContent = `${Math.round(x1 - x0)} × ${Math.round(y1 - y0)}`);
       }
       let best = null, bi = -1;
@@ -129,12 +128,26 @@ if (scene) {
     measureZone(); document.fonts?.ready.then(measureZone);
     let zw = innerWidth; addEventListener("resize", () => { if (innerWidth !== zw) { zw = innerWidth; measureZone(); } });
   }
+  /* laptops and tablets: center each chapter's text in the space under the header, whatever its height */
+  if (!small) {
+    const texts = [...document.querySelectorAll(".case-text")];
+    const measure = () => {
+      texts.forEach((t) => t.style.setProperty("--card", t.offsetHeight + "px"));
+      const edge = Math.max(...[".hero .display", ".hero .lede"].map((q) => { const e = document.querySelector(q); if (!e) return 0; const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right; }));
+      scene.setHeroEdge(edge);
+    };
+    measure(); document.fonts?.ready.then(measure); addEventListener("resize", measure);
+  }
   /* the wall hands over to the first device as Work arrives */
   const workST = ScrollTrigger.create({ trigger: "#work", start: "top bottom", end: "top 30%" });
   const tick = () => {
     const vh = innerHeight;
     scene.setHero(workST.progress > 0 ? 0.86 + workST.progress * 0.14 : heroST.progress * 0.86);
-    caseEls.forEach((el, i) => { const r = el.getBoundingClientRect(); scene.setCase(i, (vh * 0.35 - r.top) / Math.max(1, r.height - vh * 0.7)); });
+    caseEls.forEach((el, i) => { const r = el.getBoundingClientRect();
+      /* 0 to 1 is the chapter itself. Below 0 and above 1 is the handoff, measured in the same scroll distance
+         for every chapter, so one always leaves before the next one enters */
+      const hand = vh * (small ? 0.7 : 0.6), run = Math.max(1, r.height - hand), y = vh * 0.35 - r.top;
+      scene.setCase(i, y < 0 ? y / hand : y > run ? 1 + (y - run) / hand : y / run); });
   };
   gsap.ticker.add(tick);
   if (!reduce) {
@@ -171,7 +184,7 @@ if (!reduce) {
     });
     /* case chapters: text arrives as each device rises */
     document.querySelectorAll(".case-text").forEach((t) => {
-      gsap.from(t.children, { autoAlpha: 0, y: 26, duration: 1, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: t.parentElement, start: "top 70%" } });
+      gsap.from(t.children, { autoAlpha: 0, y: 26, duration: 1, ease: "expo.out", stagger: 0.06, scrollTrigger: { trigger: t.parentElement, start: small ? "top 100%" : "top 85%" } });
     });
     /* method: the line draws, the states arrive in order, the missing one last */
     const states = document.querySelector(".states");
