@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IndiGo · Saurabh Kumar</title>
-<meta name="description" content="IndiGo case study by Saurabh Kumar. Post-booking mobile UX for an airline: add-on revenue design on consumer mobile.">
+<meta name="description" content="Case study by Saurabh Kumar: moving add-ons in the IndiGo app out of the booking and into the weeks before the flight.">
 <link rel="canonical" href="https://tosaurav15.github.io/portfolio/case-studies/indigo.html">
 <meta property="og:title" content="IndiGo · Saurabh Kumar">
-<meta property="og:description" content="IndiGo case study by Saurabh Kumar. Post-booking mobile UX for an airline: add-on revenue design on consumer mobile.">
+<meta property="og:description" content="Case study by Saurabh Kumar: moving add-ons in the IndiGo app out of the booking and into the weeks before the flight.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tosaurav15.github.io/portfolio/case-studies/indigo.html">
 <meta name="color-scheme" content="dark light">
@@ -16,12 +16,14 @@
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="stylesheet" href="../assets/css/cs.css">
+<link rel="stylesheet" href="../assets/css/story.css">
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" defer></script>
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/cs.js" defer></script>
+<script src="../assets/js/story.js" defer></script>
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,215 +48,18 @@
     </nav>
   </div>
 </header>
-<main id="main" tabindex="-1">
-  <header class="cs-hero wrap" aria-labelledby="cs-title">
-    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../work.html">Case studies</a></li><li aria-current="page">INDIGO</li></ol></nav>
-    <div>
-      <p class="cs-eye">IndiGo / Kellton Tech · Consumer Mobile · Aviation · 11/11</p>
-      <h1 class="cs-title" id="cs-title"><span class="cs-title-row">IndiGo</span><span class="cs-title-sub">Designing the Window Between Booking and Flying.</span></h1>
-    </div>
-    <dl class="cs-stats">
-<div><dt class="cs-stat-label">Role</dt><dd class="cs-stat-val">Lead UX: IA, interaction and visual</dd></div>
-<div><dt class="cs-stat-label">Context</dt><dd class="cs-stat-val">Kellton Tech client · IndiGo consumer mobile app</dd></div>
-<div><dt class="cs-stat-label">Platform</dt><dd class="cs-stat-val">iOS + Android</dd></div>
-<div><dt class="cs-stat-label">Scale</dt><dd class="cs-stat-val">One of India's largest airlines by passenger volume</dd></div>
-</dl>
-  </header>
-  <figure class="cs-cover wrap" aria-hidden="true"><div class="frame"><span class="tag"><b>Frame 11</b> · IndiGo</span><img src="../assets/images/indigo-booking-details-addon-option.jpg" alt="" decoding="async" fetchpriority="high"></div></figure>
-  <div class="cs-layout wrap">
-    <aside class="cs-rail" aria-label="Chapters"><span class="spec">In this case study</span><ol><li><a href="#context"><span class="n">01</span><span>Context</span></a></li><li><a href="#problem"><span class="n">02</span><span>What Was Actually Wrong</span></a></li><li><a href="#decisions"><span class="n">03</span><span>Key Design Decisions</span></a></li><li><a href="#journey"><span class="n">04</span><span>Before and After</span></a></li><li><a href="#outcomes"><span class="n">05</span><span>Outcomes</span></a></li><li><a href="#learnings"><span class="n">06</span><span>Learnings</span></a></li></ol><div class="prog" aria-hidden="true"><i></i></div></aside>
-    <article class="cs-body">
-<section class="chapter reveal" id="context">
-<div class="ch-eye"><span class="ch-num">01</span><span class="ch-tag">Context</span></div>
-<h2 class="ch-title">A WINDOW NOBODY HAD DESIGNED.</h2>
-<div class="ch-body">
-<p>Between booking confirmation and departure, a passenger's relationship with their airline is largely a void. The ticket is bought. The flight is weeks away. And yet this window, days or sometimes months long, is exactly when people plan, anticipate, and are most open to shaping their experience.</p>
-<p>IndiGo was leaving it entirely undesigned. Add-on adoption was low. Revenue was being left behind.</p>
-<div class="hl-box reveal">
-<p class="hl-label">The Brief</p>
-<p class="hl-text">"Redesign the add-on features to make them more discoverable and easier to purchase."</p>
+<main id="main" tabindex="-1" class="">
+<header class="st-hero wrap" aria-labelledby="cs-title">
+    <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="../work.html">Case studies</a></li><li aria-current="page">IndiGo</li></ol></nav>
+    <p class="st-name">IndiGo, add-ons in the mobile app</p>
+    <h1 id="cs-title">They weren’t leaving the page. They never came to it.</h1>
+    <dl class="st-facts"><div><dt>My role</dt><dd>Lead UX: structure, interaction and visual design</dd></div><div><dt>What it is</dt><dd>Meals, baggage and other add-ons in the airline’s app</dd></div><div><dt>Through</dt><dd>Kellton Tech</dd></div><div><dt>Platform</dt><dd>iOS and Android</dd></div></dl>
+    <p class="st-note">The phones around the screens are only for presentation.</p>
+  </header><section class="wd " id="hour" aria-labelledby="hour-t"><div class="wrap"><h2 id="hour-t">One hour of watching people</h2><div class="cols"><p>The request was to make add-ons easier to find and easier to buy. It sounds like a checkout problem, so the first idea is always the same: fewer steps and a better button.</p><p>Then I spent an hour watching people use the app. Nobody was struggling with the checkout. Most of them never opened the add-ons at all. They didn’t know what was in there.</p><p>And the app was showing them at the worst time. When you are booking a flight, you are thinking about dates, names and payment. You are not thinking about a sandwich.</p></div></div></section><section class="wd tint" id="window" aria-labelledby="window-t"><div class="wrap"><h2 id="window-t">There was an empty space after the booking</h2><div class="win" role="img" aria-label="Before: search, then booking with add-ons, then nothing until departure. After: search, booking, then add-ons are open the whole time until departure."><div><b>Before</b><p><span>Search</span><span>Booking and add-ons</span><span class="void">Nothing here, sometimes for weeks</span><span>Flight</span></p></div><div><b>After</b><p><span>Search</span><span>Booking</span><span class="open">Add-ons, whenever you open the app</span><span>Flight</span></p></div></div><div class="cols"><p>Once the ticket is booked, the mood changes. Now you are thinking about the trip. And that lasts for days or weeks, not minutes. So I moved the add-ons out of the booking and into the booking details, next to check-in and flight status.</p></div></div></section><section class="wd " id="three" aria-labelledby="three-t"><div class="wrap"><h2 id="three-t">Then the three screens</h2><div class="cols"><p><b>A place that stays.</b> Add-ons is a tab on the confirmed booking. You can open it today, tomorrow or the night before.</p><p><b>The menu before the items.</b> The old list mixed meals, boarding and sports equipment together. Now you see five categories first, and the saving is already on the card.</p><p><b>Veg or all, before anything else.</b> I saw people selecting meals and removing them again. For many people here, veg is not a preference, it is the first condition. So it is the first thing on the screen, and not a filter somewhere inside.</p></div><div class="hand"><figure><img class="st-shot" src="../assets/images/indigo-booking-details-addon-option.jpg" width="853" height="1844" loading="lazy" decoding="async" alt="Booking details with Add-Ons next to Modify Booking, Check-in and Flight Status."><figcaption>Booking details</figcaption></figure><figure><img class="st-shot" src="../assets/images/indigo-addon-selection.jpg" width="941" height="1672" loading="lazy" decoding="async" alt="Add-Ons page with five category cards and savings badges."><figcaption>Add-ons</figcaption></figure><figure><img class="st-shot" src="../assets/images/indigo-select-meal.jpg" width="853" height="1844" loading="lazy" decoding="async" alt="Select Meal with an All Meals or Veg Only switch on top and a Go to My Bag bar at the bottom."><figcaption>Select meal</figcaption></figure></div></div></section><section class="wd " id="no" aria-labelledby="no-t"><div class="wrap"><h2 id="no-t">What I didn’t want</h2><div class="cols"><p>No push notifications and no emails to sell add-ons. The day it starts chasing you, it stops being your trip and becomes their offer.</p><p>In the usability tests, people completed the add-on task more easily, and they found things they didn’t know the airline had. The numbers after the launch were not part of our work, so I don’t have them.</p></div></div></section>
+<div class="wrap">
+<a class="cs-next" href="career-hiring-intelligence.html" rel="next"><span><span class="k">Next case study</span><span class="v">Career &amp; Hiring Intelligence</span></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+<nav class="cs-pager" aria-label="More case studies"><a href="pwc.html" rel="prev">← Previous: <b>PwC Design System</b></a><a href="../work.html">All 11 case studies →</a></nav>
 </div>
-<p>That framing pointed at the right problem. But it had the wrong diagnosis, and changing that diagnosis changed everything that followed.</p>
-</div>
-</section>
-<section class="chapter reveal" id="problem">
-<div class="ch-eye"><span class="ch-num">02</span><span class="ch-tag">What Was Actually Wrong</span></div>
-<h2 class="ch-title">NOT CONVERSION. DISCOVERY AND TIMING.</h2>
-<div class="ch-body">
-<p>The instinct was to treat this as a purchase friction problem. Cleaner UI. Better CTAs. Fewer steps to checkout.</p>
-<p>An hour observing users revealed something different. Users weren't abandoning the add-on flow because checkout was hard. Most of them were never entering it at all.</p>
-<p>Two failures were running simultaneously. Add-ons were invisible: users didn't know what categories existed. And they were mistimed: surfacing add-ons during booking, when users are managing flight selection, traveler details and payment, was competing with maximum cognitive load. Users were in "complete the transaction" mode, not "plan my experience" mode.</p>
-<div class="principle reveal">
-<p class="principle p">THE REVENUE OPPORTUNITY DOESN'T LIVE AT CHECKOUT. IT LIVES IN THE POST-BOOKING WINDOW, AND THE PRODUCT HAD NO WAY TO CAPTURE IT.</p>
-</div>
-</div>
-</section>
-<section class="chapter reveal" id="decisions">
-<div class="ch-eye"><span class="ch-num">03</span><span class="ch-tag">Key Design Decisions</span></div>
-<h2 class="ch-title">THREE DECISIONS. ONE ARCHITECTURAL SHIFT.</h2>
-<div class="ch-body">
-<div class="dec-block reveal">
-<p class="dec-kicker">Decision 01</p>
-<h3 class="dec-title">Add-ons Don't Belong in the Booking Flow</h3>
-<div class="dec-note"><p>Designing add-ons as a checkout upsell is fighting the user's mental state. Post-confirmation is working with it.</p></div>
-<div class="dec-body">
-<p>A confirmed passenger has shifted from decision-making mode to anticipation mode. They're thinking about the trip, not protecting themselves from a transaction going wrong. That's the window. It lasts weeks. The booking flow lasts minutes.</p>
-<p>We moved the primary add-on entry point to the booking details view: persistent, first-class and reachable at any time between purchase and departure. Add-Ons as a tab alongside Modify Booking, Check-in, Flight Status.</p>
-<p><strong>The business model observation:</strong> the post-booking window is an extended revenue opportunity, not a single moment. A checkout upsell gets one shot. Post-booking access gets every visit between purchase and departure.</p>
-</div>
-</div>
-<div class="ann-wrap reveal">
-<div class="ann-phone-wrap">
-<p class="ann-phone-label">Screen: Booking Details</p>
-<div class="ann-phone">
-<img alt="IndiGo Booking Details screen showing the Add-Ons tab in the action grid alongside Modify Booking, Check-in and Flight Status" decoding="async" loading="lazy" src="../assets/images/indigo-booking-details-addon-option.jpg" style="object-position:top center"/>
-</div>
-<p class="ann-note">The Add-Ons tab lives here: first-class, persistent and always accessible from any confirmed booking.</p>
-</div>
-<div class="ann-list">
-<div class="ann-item">
-<span class="ann-n">1</span>
-<div class="ann-text"><span class="ann-strong">Add-Ons tab in the action grid</span>It sits alongside Modify Booking, Check-in and Flight Status, not buried inside a flow. One tap from any confirmed booking, any time.</div>
-</div>
-<div class="ann-item">
-<span class="ann-n">2</span>
-<div class="ann-text"><span class="ann-strong">The booking flow stays clean</span>No upsell interruptions during purchase. Transaction anxiety resolved first; planning surface opens after.</div>
-</div>
-<div class="ann-item">
-<span class="ann-n">3</span>
-<div class="ann-text"><span class="ann-strong">Extended revenue window</span>Every visit between purchase and departure is an opportunity. Not one shot at checkout, but weeks of access.</div>
-</div>
-</div>
-</div>
-<div class="dec-block reveal">
-<p class="dec-kicker">Decision 02</p>
-<h3 class="dec-title">Categories Before Items: Show the Full Menu First</h3>
-<div class="dec-note"><p>When users don't enter a feature area, the first hypothesis is discoverability failure. You can't reduce friction for a journey the user never started.</p></div>
-<div class="dec-body">
-<p>The prior design buried add-ons. Users encountered a flat, undifferentiated list. Services as different as meal pre-booking, priority boarding, and sports equipment handling were presented without category structure, forcing users to read everything to understand what was available.</p>
-<p>The redesigned Add-Ons landing page is <strong>categories first</strong>: Excess Baggage, 6E Eats, Fast Forward, Travel Assistance, Sports Equipment, each with a description and a savings badge. The savings badges are not decoration. They're the motivation to act now rather than at the airport, visible at the decision point.</p>
-</div>
-</div>
-<div class="ann-wrap reveal">
-<div class="ann-phone-wrap">
-<p class="ann-phone-label">Screen: Add-Ons Landing</p>
-<div class="ann-phone">
-<img alt="IndiGo Add-Ons landing page with five category cards, illustrations and savings badges" decoding="async" loading="lazy" src="../assets/images/indigo-addon-selection.jpg" style="object-position:top center"/>
-</div>
-<p class="ann-note">Categories first: users see the complete picture before committing to explore any single service.</p>
-</div>
-<div class="ann-list">
-<div class="ann-item">
-<span class="ann-n">1</span>
-<div class="ann-text"><span class="ann-strong">5 categories, the full menu up front</span>Excess Baggage, 6E Eats, Fast Forward, Travel Assistance, Sports Equipment. No flat list, no hunting through irrelevant options.</div>
-</div>
-<div class="ann-item">
-<span class="ann-n">2</span>
-<div class="ann-text"><span class="ann-strong">Savings badges at category level</span>"Savings Upto 20%" is visible before the user decides whether to care. That's the motivation to act now, not at the airport.</div>
-</div>
-<div class="ann-item">
-<span class="ann-n">3</span>
-<div class="ann-text"><span class="ann-strong">Illustrations reduce scan time</span>Visual icons help users orient without reading: faster scanning and a direct path to what they already know they want.</div>
-</div>
-</div>
-</div>
-<div class="dec-block reveal">
-<p class="dec-kicker">Decision 03</p>
-<h3 class="dec-title">Dietary Preference is a Gate, Not a Filter</h3>
-<div class="dec-note"><p>A task-focused designer adds a filter. A user-focused designer makes it the first step.</p></div>
-<div class="dec-body">
-<p>Meals were the most-used add-on category (28% of add-on users) and the most friction-heavy to navigate. Users were repeatedly selecting and deselecting items, a behavioral signal that they were evaluating something the interface wasn't surfacing.</p>
-<p>The root cause: dietary preference isn't a preference in the usual UX sense. It's a constraint that eliminates most available options. We made it the <strong>first interaction</strong>: a binary toggle, All Meals or Veg Only. One action takes you from a long mixed list to a short, directly relevant one. We also added full nutritional and allergen information. Users weren't indecisive, they were uninformed.</p>
-</div>
-</div>
-<div class="ann-wrap reveal">
-<div class="ann-phone-wrap">
-<p class="ann-phone-label">Screen: Select Meal</p>
-<div class="ann-phone">
-<img alt="IndiGo Select Meal screen showing dietary toggle at top, mixed meal list with Veg and Non-Veg items, and persistent Go to My Bag cart bar" decoding="async" loading="lazy" src="../assets/images/indigo-select-meal.jpg" style="object-position:top center"/>
-</div>
-<p class="ann-note">The toggle is the first interaction: one action eliminates all irrelevant options. Persistent cart bar enables cross-category add-on building without a forced checkout moment.</p>
-</div>
-<div class="ann-list">
-<div class="ann-item">
-<span class="ann-n">1</span>
-<div class="ann-text"><span class="ann-strong">All Meals / Veg Only toggle at top</span>Not a filter tucked away, but the first interaction. Selecting Veg Only immediately collapses the list to relevant items only.</div>
-</div>
-<div class="ann-item">
-<span class="ann-n">2</span>
-<div class="ann-text"><span class="ann-strong">Veg / Non-Veg dot indicators</span>FSSAI-standard color coding, scannable without reading item names.</div>
-</div>
-<div class="ann-item">
-<span class="ann-n">3</span>
-<div class="ann-text"><span class="ann-strong">Persistent "Go to My Bag" bar</span>"2 items added" stays visible, so users can keep browsing other categories before checking out. No forced exit.</div>
-</div>
-</div>
-</div>
-<div class="hl-box reveal">
-<p class="hl-label">What We Chose Not to Build</p>
-<p class="hl-text">Push notifications and email upsells. The post-booking window only works as a design surface if users come to it on their own terms. The moment it becomes a notification channel, the relationship shifts from "this helps me plan" to "this is selling to me." That shift is immediate, and once it happens, the user's guard goes up for every subsequent interaction.</p>
-</div>
-</div>
-</section>
-<section class="chapter reveal" id="journey">
-<div class="ch-eye"><span class="ch-num">04</span><span class="ch-tag">Before and After</span></div>
-<h2 class="ch-title">THE WINDOW AS A DESIGNED STATE.</h2>
-<div class="ch-body">
-<div class="schema reveal">
-<p class="schema-title">Journey state: cognitive mode at each stage</p>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;">
-<div>
-<p style="font-size:0.625rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,236,242,0.66);margin-bottom:0.75rem;">Before</p>
-<div style="display:flex;flex-direction:column;gap:0.5rem;">
-<div style="padding:0.4rem 0.75rem;border:1px solid rgba(232,236,242,0.08);font-size:0.75rem;font-weight:300;color:rgba(232,236,242,0.72);">Search</div>
-<div style="padding:0.4rem 0.75rem;border:1px solid rgba(0,212,192,0.4);font-size:0.75rem;font-weight:300;color:rgba(0,212,192,0.8);">Booking + Add-ons (one shot only)</div>
-<div style="padding:0.4rem 0.75rem;border:1px dashed rgba(232,236,242,0.06);font-size:0.75rem;font-weight:300;color:rgba(232,236,242,0.6);font-style:italic;">✗ Void: no design</div>
-<div style="padding:0.4rem 0.75rem;border:1px solid rgba(232,236,242,0.08);font-size:0.75rem;font-weight:300;color:rgba(232,236,242,0.72);">Departure</div>
-</div>
-</div>
-<div>
-<p style="font-size:0.625rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(232,236,242,0.66);margin-bottom:0.75rem;">After</p>
-<div style="display:flex;flex-direction:column;gap:0.5rem;">
-<div style="padding:0.4rem 0.75rem;border:1px solid rgba(232,236,242,0.08);font-size:0.75rem;font-weight:300;color:rgba(232,236,242,0.72);">Search</div>
-<div style="padding:0.4rem 0.75rem;border:1px solid rgba(232,236,242,0.08);font-size:0.75rem;font-weight:300;color:rgba(232,236,242,0.72);">Booking (clean, no add-on interruption)</div>
-<div style="padding:0.4rem 0.75rem;border:1px solid rgba(0,212,192,0.4);font-size:0.75rem;font-weight:300;color:rgba(0,212,192,0.8);">Post-booking window: add-ons always accessible</div>
-<div style="padding:0.4rem 0.75rem;border:1px solid rgba(232,236,242,0.08);font-size:0.75rem;font-weight:300;color:rgba(232,236,242,0.72);">Departure</div>
-</div>
-</div>
-</div>
-<p style="margin-top:1.25rem;font-size:0.75rem;font-weight:300;color:rgba(232,236,242,0.66);font-style:italic;">Cognitive state during booking: transaction anxiety. Post-booking window: anticipation and planning. These require different product surfaces.</p>
-</div>
-</div>
-</section>
-<section class="chapter reveal" id="outcomes">
-<div class="ch-eye"><span class="ch-num">05</span><span class="ch-tag">Outcomes</span></div>
-<h2 class="ch-title">WHAT USABILITY TESTING SHOWED.</h2>
-<div class="ch-body">
-<div class="stat-grid reveal">
-<div class="stat-box"><p class="stat-val">↑</p><p class="stat-desc">Task success rate for add-on selection improved across all usability test participants.</p></div>
-<div class="stat-box"><p class="stat-val">✓</p><p class="stat-desc">Category landing consistently resolved the "I didn't know this existed" problem. Users discovered options they hadn't known were available.</p></div>
-<div class="stat-box"><p class="stat-val">↓</p><p class="stat-desc">The dietary toggle in meal selection eliminated the back-and-forth selection behavior observed in the prior interface.</p></div>
-<div class="stat-box"><p class="stat-val">✦</p><p class="stat-desc">Post-launch measurement was outside this engagement's scope. The architecture was built for the metric that would have mattered: whether a passenger, weeks after booking, thinks to open the app and plan their trip.</p></div>
-</div>
-</div>
-</section>
-<section class="chapter reveal" id="learnings">
-<div class="ch-eye"><span class="ch-num">06</span><span class="ch-tag">Learnings</span></div>
-<h2 class="ch-title">THE DROP-OFF IS UPSTREAM OF EVERYTHING.</h2>
-<div class="ch-body">
-<p>The instinct in conversion-focused product work is to look at where users drop off and fix the friction at that point. This project forced a different question: what if the drop-off isn't in the flow at all? What if it's before the flow begins?</p>
-<p>When users never enter the flow, the design problem is upstream. The flow itself might be fine. The architecture that delivers users to it is what's broken.</p>
-<div class="principle reveal">
-<p class="principle p">THE POST-BOOKING WINDOW AS A DESIGNED STATE IS APPLICABLE TO ANY PRODUCT WHERE A TRANSACTION CREATES A RELATIONSHIP THAT CONTINUES BEYOND THE CHECKOUT.</p>
-</div>
-</div>
-</section>
-</article>
-  </div>
-  <div class="wrap">
-    <a class="cs-next" href="career-hiring-intelligence.html" rel="next"><span><span class="k">Next case study</span><span class="v">Career &amp; Hiring Intelligence</span></span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-    <nav class="cs-pager" aria-label="More case studies"><a href="pwc.html" rel="prev">← Previous: <b>PwC Design System</b></a><a href="../work.html">All 11 case studies →</a></nav>
-  </div>
 </main>
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
