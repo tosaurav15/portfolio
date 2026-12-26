@@ -524,3 +524,15 @@ a.read:focus-visible{outline:2px solid var(--focus,var(--sig-a));outline-offset:
 @media (max-width:560px){.about{column-gap:0}.grid-overlay .wrap{column-gap:.4rem}}
 /* the availability dot kept its shape only on one-line text */
 .foot-avail i{flex:none}
+/* very short windows: everything still fits under the header */
+@media (min-width:861px) and (max-height:560px){
+  .hero .display{font-size:7.4svh}
+  .redline{margin:1.7rem .02em .7rem}
+  .hero .lede{margin-top:.8rem;font-size:.9375rem}
+  .hero .actions{margin-top:.8rem}
+  .hero .btn{min-height:44px}
+  .has-3d .case-text h3{font-size:1.75rem;margin:.5rem 0 .4rem}
+  .has-3d .case-text p{font-size:.9375rem;line-height:1.45;margin-bottom:.7rem;max-width:none}
+  .has-3d .case-text .screens{margin:.7rem 0 .5rem;padding-top:.7rem}
+  .has-3d .case-text .screens ol{gap:.2rem;margin-top:.4rem}
+}
