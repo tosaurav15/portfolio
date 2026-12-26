@@ -34,7 +34,7 @@ if (!reduce && Lenis) {
 /* ---------- one 3D world behind the page ---------- */
 const canvas = document.getElementById("world");
 const CASES = [
-  { kind: "explain", screens: ["d-chi-dashboard.jpg", "d-chi-journey.jpg"],
+  { kind: "explain", screens: ["d-chi-job.jpg", "d-chi-dashboard.jpg", "d-chi-journey.jpg"],
     notes: [["The rule", "No score without its reason."], ["The decision", "AI explains. A person decides."], ["The wait", "Waiting is a designed state."]],
     anchors: [[1.95, 2.3, 0.9], [2.1, 1.48, 1.45], [1.9, 0.68, 2.0]], spots: [[0.9, 2.05], [-0.4, 1.25], [0.5, 0.55]] },
   { kind: "stack", layers: ["timesheet", "approvals", "billing", "projects", "health", "admin", "profile", "geo"].map((k) => [`r-${k}-l.jpg`, `r-${k}-d.jpg`]) },
