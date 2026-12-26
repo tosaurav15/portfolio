@@ -433,3 +433,12 @@ figure:hover>.zoom-b,.zoom-b:focus-visible{opacity:1}
 .zoomed{overflow:hidden}
 /* wide drawings scroll sideways on a phone, so the words stay readable */
 @media (max-width:640px){.lofi{overflow-x:auto}.lofi svg[viewBox^="0 0 6"]{width:36rem}}
+/* the hire at a glance: six steps, each opens its part of the story */
+.hx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,1.8vw,1.6rem);margin:clamp(2rem,4vw,3.25rem) 0}
+.hx a{display:block;color:inherit;text-decoration:none}
+.hx img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border:1px solid var(--line-strong);border-radius:8px;transition:border-color .18s}
+.hx span{display:block;margin-top:.6rem;font:500 1rem/1.3 var(--font-text)}
+.hx a:hover img,.hx a:focus-visible img{border-color:var(--redline)}.hx a:hover span{text-decoration:underline;text-underline-offset:.25em}
+@media (max-width:640px){.hx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* versions are numbered, not dated */
+.nr{display:block;margin-bottom:.6rem;font:600 .9375rem/1.3 var(--font-display);color:var(--muted)}
