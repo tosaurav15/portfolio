@@ -442,3 +442,5 @@ figure:hover>.zoom-b,.zoom-b:focus-visible{opacity:1}
 @media (max-width:640px){.hx{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* versions are numbered, not dated */
 .nr{display:block;margin-bottom:.6rem;font:600 .9375rem/1.3 var(--font-display);color:var(--muted)}
+/* a wide drawing inside a two-up must not widen the page on a phone */
+.duo>*{min-width:0}
