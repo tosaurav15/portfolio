@@ -134,11 +134,11 @@ function init() {
     const b = root.getBoundingClientRect(); Wd = Math.max(2, b.width); Ht = Math.max(2, b.height); renderer.setSize(Wd, Ht, false); cam.aspect = Wd / Ht; cam.clearViewOffset(); cam.updateProjectionMatrix();
     const wide = innerWidth > 900, nv = document.querySelector('.hd nav');
     g.rotation.y = wide ? 0.74 : 1.08; AZ = wide ? -0.12 : -0.08; EL = wide ? 0.25 : 0.36; g.updateMatrixWorld(true);
-    const top = wide ? Math.max(70, (nv ? nv.getBoundingClientRect().bottom : 90) - b.top + 34) : Ht * 0.16, bot = wide ? h1.getBoundingClientRect().top - b.top - 14 : Ht * 0.97, band = Math.max(120, bot - top);
+    const top = wide ? Math.max(64, (nv ? nv.getBoundingClientRect().bottom : 90) - b.top + 8) : Ht * 0.16, bot = wide ? h1.getBoundingClientRect().top - b.top - 6 : Ht * 0.97, band = Math.max(120, bot - top);
     const pts = []; for (const x of [xs[0] - W / 2, xs[N - 1] + W / 2]) for (const z of [-W / 2, W / 2]) for (const y of [0, hs[N - 1] + 1.75]) pts.push([x, y, z]);
     let x0, x1, y0, y1; const meas = () => { x0 = y0 = 1e9; x1 = y1 = -1e9; for (const p of pts) { v.set(p[0], p[1], p[2]); g.localToWorld(v); v.project(cam); x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); y0 = Math.min(y0, v.y); y1 = Math.max(y1, v.y); } };
-    for (let k = 0; k < 6; k++) { setCam(AZ, EL, dist); meas(); const sx = (x1 - x0) / 2 / (wide ? 0.9 : 0.94), sy = (y1 - y0) / 2 / (band / Ht); dist *= Math.max(sx, sy); }
-    setCam(AZ, EL, dist); meas(); const cyPx = (1 - ((y0 + y1) / 2 * 0.5 + 0.5)) * Ht, cxPx = ((x0 + x1) / 2 * 0.5 + 0.5) * Wd; cam.setViewOffset(Wd, Ht, cxPx - Wd / 2, cyPx - (top + band / 2), Wd, Ht); cam.updateProjectionMatrix();
+    for (let k = 0; k < 6; k++) { setCam(AZ, EL, dist); meas(); const sx = (x1 - x0) / 2 / (wide ? 0.86 : 0.94), sy = (y1 - y0) / 2 / (band / Ht); dist *= Math.max(sx, sy); }
+    setCam(AZ, EL, dist); meas(); const cyPx = (1 - ((y0 + y1) / 2 * 0.5 + 0.5)) * Ht, cxPx = ((x0 + x1) / 2 * 0.5 + 0.5) * Wd; cam.setViewOffset(Wd, Ht, cxPx - Wd * (wide ? 0.545 : 0.5), cyPx - (top + band / 2), Wd, Ht); cam.updateProjectionMatrix();
   }
   size(); addEventListener('resize', size); if (document.fonts && document.fonts.ready) document.fonts.ready.then(size); if ('ResizeObserver' in window) new ResizeObserver(size).observe(h1);
   function place(el, x, y, z) { v.set(x, y, z); g.localToWorld(v); v.project(cam); el.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * Wd).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * Ht).toFixed(1) + 'px)'; }

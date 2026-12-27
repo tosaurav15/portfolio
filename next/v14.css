@@ -1,7 +1,8 @@
 /* v14: home page hero stack and staged product screens (27 Dec 2026). Loaded after v12.css. */
 .hero .main{position:relative;perspective:none;justify-content:flex-end}
-.hero h1{font-size:calc(var(--v-u)*60);max-width:10.6em;margin-bottom:0;position:relative;z-index:3}
-.s3{position:absolute;inset:0;z-index:1}
+.hero h1{font-size:calc(var(--v-u)*60);max-width:15.6em;margin-bottom:0;position:relative;z-index:3}
+.hero h1 .a{display:block}
+.s3{position:absolute;inset:0;z-index:1;overflow:hidden}
 .s3-c{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:pan-y}
 .s3.on .s3-c{display:block;cursor:grab}.s3.grab .s3-c{cursor:grabbing}
 .s3-ls{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:absolute;left:var(--v-edge);top:36%;transition:opacity .45s}.s3:not(.on) .s3-add{pointer-events:none}.s3:not(.on) .s3-add em{display:none}
@@ -23,7 +24,7 @@
 .s3.on .s3-w span{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-size:11px;font-weight:600;background:var(--v-fg);color:var(--v-bg);padding:4px 8px}
 .s3.on .s3-w b{font-weight:600;font-variant-numeric:tabular-nums;margin-left:4px}
 .s3.on .s3-w.show{opacity:1}
-.s3-cap{position:absolute;right:var(--v-edge);bottom:var(--v-edge);width:calc(var(--v-u)*270);z-index:3;font-size:13px;line-height:1.32;margin:0;display:flex;flex-direction:column;gap:5px}
+.s3-cap{position:absolute;left:var(--v-edge);top:calc(var(--v-u)*92);width:calc(var(--v-u)*250);z-index:3;font-size:13px;line-height:1.32;margin:0;display:flex;flex-direction:column;gap:5px}
 .s3-cap .k{font-size:11px;color:var(--v-mute);font-variant-numeric:tabular-nums;display:flex;justify-content:space-between}
 .s3-cap .n{font-weight:600;display:flex;align-items:center;gap:8px}
 .s3-cap .n::before{content:"";width:7px;height:7px;background:var(--v-ac);flex:none}
@@ -49,7 +50,7 @@
 .stg-cap .k{color:var(--v-fg);font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
 .stg-cap .k::before{content:"";width:7px;height:7px;background:var(--v-ac)}
 @media (max-width:900px){
-.hero h1{font-size:34px}
+.hero h1{font-size:34px}.hero h1 .a{display:inline}
 .s3{position:relative;inset:auto;height:104vw;margin:0 calc(var(--v-edge)*-1) 6px}
 .s3-b{font-size:10.5px;gap:5px}.s3-b i{font-size:9px}.s3-add{padding:4px 7px}.s3-add em{font-size:9.5px;padding:1px 5px}
 .s3-cap{position:static;width:auto;margin-top:18px}
