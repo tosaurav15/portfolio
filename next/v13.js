@@ -16,7 +16,7 @@ if('IntersectionObserver' in window&&!rm){var io2=new IntersectionObserver(funct
 var hd=d.querySelector('.hd'),bar=d.querySelector('.bar'),pos=d.querySelector('.pos'),secs=$('.sec'),cur=null;
 function onS(){var y=window.scrollY,H=d.documentElement.scrollHeight-innerHeight;hd&&hd.classList.toggle('on',y>innerHeight*.35);if(bar)bar.style.transform='scaleX('+(H>0?y/H:0)+')';
  var c=null;secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.45)c=s});
- if(c!==cur){cur&&cur.classList.remove('cur');cur=c;if(c){c.classList.add('cur');if(pos){pos.querySelector('b').textContent=c.dataset.n;pos.querySelector('span').textContent=c.dataset.t}}pos&&pos.classList.toggle('on',!!c)}}
+ if(c!==cur){cur&&cur.classList.remove('now');cur=c;if(c){c.classList.add('now');if(pos){pos.querySelector('b').textContent=c.dataset.n;pos.querySelector('span').textContent=c.dataset.t}}pos&&pos.classList.toggle('on',!!c)}}
 addEventListener('scroll',onS,{passive:true});addEventListener('resize',onS);onS();setInterval(onS,700);
 /* gallery: drag with inertia */
 $('.gal').forEach(function(g){var tr=g.querySelector('.tr'),x=0,v=0,down=false,px=0,moved=0,max=function(){return Math.max(0,tr.scrollWidth-innerWidth)};
