@@ -2,7 +2,7 @@
 .hero .main{position:relative;perspective:none;justify-content:flex-end}
 .hero h1{font-size:calc(var(--v-u)*60);max-width:10.6em;margin-bottom:0;position:relative;z-index:3}
 .stk{position:absolute;top:calc(var(--v-u)*40);right:0;width:72%;bottom:calc(var(--v-u)*250);perspective:2400px;perspective-origin:50% 42%;z-index:1;pointer-events:none}
-.stk-r{--sp:calc(var(--v-u)*54);position:absolute;left:53%;top:58%;width:min(52%,46vh);aspect-ratio:16/10;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(calc(57deg + var(--rx,0deg))) rotateZ(calc(-37deg + var(--rz,0deg)))}
+.stk-r{--sp:calc(var(--v-u)*54);position:absolute;left:53%;top:58%;width:min(52%,46vh);aspect-ratio:16/10;transform-style:preserve-3d;transform:translate(-50%,-50%) translateY(var(--dy,0px)) scale(var(--fs,1)) rotateX(calc(57deg + var(--rx,0deg))) rotateZ(calc(-37deg + var(--rz,0deg)))}
 .ly{position:absolute;inset:0;display:block;pointer-events:auto;transform:translateZ(calc(var(--k)*var(--sp,0px)));background:#fff;box-shadow:0 0 0 1px rgba(11,12,13,.14),-30px 34px 54px rgba(11,12,13,.22);transition:translate .7s var(--v-out),opacity .6s}
 .ly img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
 .ly b{position:absolute;left:0;top:100%;margin-top:7px;font-size:11px;font-weight:500;letter-spacing:0;white-space:nowrap;color:var(--v-fg);opacity:.72}
