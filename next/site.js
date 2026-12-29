@@ -13,8 +13,10 @@ function mark(n,p){ln.forEach(function(l,i){var k=i+1;l.classList.toggle('done',
 function on(){var y=scrollY,h=innerHeight,n=pg,p=0,H=d.documentElement.scrollHeight-h;
  if(stops.length){n=0;stops.forEach(function(s){var r=s.getBoundingClientRect();if(r.top<h*.5){n=+s.dataset.stop;p=Math.min(1,Math.max(0,(h*.5-r.top)/r.height))}})}else p=H>0?Math.min(1,y/H):0;
  mark(n,p);
- var el=null;$('[data-hd]').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=30&&r.bottom>30)el=s});var c=el?el.dataset.hd:'paper';if(c!==last){last=c;hd.classList.toggle('light',c==='light');hd.classList.toggle('paper',c==='paper')}
- if(c==='paper'){var b=el||body;if(b!==lb){lb=b;hd.style.setProperty('--bg',getComputedStyle(b).getPropertyValue('--bg'))}}}
+ var el=null;$('[data-hd]').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<=30&&r.bottom>30)el=s});var c=el?el.dataset.hd:'paper';if(c!==last){last=c;hd.classList.toggle('light',c==='light')}
+ /* clear only while the picture stands still behind it; once words pass under it, it gets its own ground */
+ var mv=c==='paper'||el.getBoundingClientRect().top<-14;hd.classList.toggle('paper',mv);
+ if(mv){var b=el||body;if(b!==lb){lb=b;hd.style.setProperty('--bg',getComputedStyle(b).getPropertyValue('--bg'))}}}
 addEventListener('scroll',on,{passive:true});addEventListener('resize',on);on();
 /* the story player */
 var pl=one('.pl'),fr=null,back=null;

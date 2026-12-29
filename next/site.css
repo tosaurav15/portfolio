@@ -12,7 +12,7 @@ body.s{background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,s
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* ---- the header is the line itself */
 .hd{position:fixed;inset:0 0 auto;z-index:50;height:var(--hh);display:flex;align-items:center;gap:clamp(16px,2.2vw,36px);padding:0 var(--m);transition:transform .5s var(--e),color .4s,background-color .4s}
-.hd.paper{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}.hd.light{color:#fff}
+.hd.paper{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px)}.hd.light{color:#fff}.hd.light.paper{background:rgba(24,29,66,.9)}
 .hd .logo{font:600 17px/1 var(--dsp);letter-spacing:-.03em;white-space:nowrap}.hd .r{display:flex;gap:clamp(14px,1.6vw,26px);font-weight:500;font-size:15px;white-space:nowrap}.hd .r a,.hd .r button{padding:10px 0;position:relative;font-weight:500}.hd .r a::after,.hd .r button::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .35s var(--e)}.hd .r a:hover::after,.hd .r button:hover::after{transform:none}
 .ln{flex:1;display:flex;align-items:center;position:relative;height:44px;min-width:0;list-style:none;padding:0}
 .ln li{flex:1;position:relative;height:44px}.ln li:last-child{flex:0 0 14px}
