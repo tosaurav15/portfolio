@@ -31,18 +31,25 @@
   paint(color, 1);
 
   /* ---- language ---- */
-  var L = null; window.SKL = function (d) { L = d; };
-  if (lang !== 'en') { R.lang = lang; if (!/^(de|fr|es)$/.test(lang)) R.classList.add('sk-in'); if (/^(kn|ta|te|or)$/.test(lang)) R.classList.add('sk-long'); D.write('<script src="' + BASE + 'l/' + lang + '.js"><\/script>'); }
+  var L = null; window.SKL = function (d) { L = d; }; window.SKC = function (d) { for (var k in d) { ready = true; if (L[k] == null) L[k] = d[k]; } };
+  var ready = false, CS = /\/case-studies\//.test(location.pathname);
+  if (lang !== 'en') { R.lang = lang; if (!/^(de|fr|es)$/.test(lang)) R.classList.add('sk-in'); if (/^(kn|ta|te|or)$/.test(lang)) R.classList.add('sk-long'); D.write('<script src="' + BASE + 'l/' + lang + '.js"><\/script>' + (CS ? '<script src="' + BASE + 'l/' + lang + '-c.js"><\/script>' : '')); }
   var miss = [], norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };
   function T(s, v) { var k = norm(s), o = k; if (L) { if (L[k] != null) o = L[k]; else { var a = /^(\S+), (\d+) min$/.exec(k), q; if (a) o = a[1] + ', ' + a[2] + ' ' + L['#min']; else if ((q = /^(\d+) min, (\d+) short chapters, in 3D$/.exec(k))) o = L['#chapters'].replace('{m}', q[1]).replace('{n}', q[2]); else if ((q = /^Watch (\S+)\|?\s*tell it\.?$/.exec(k))) o = L['#watch'].replace('{p}', q[1]); else if ((q = /^(Next|Previous case study|Next case study): (.+)$/.exec(k))) o = L['#' + q[1]] + ': ' + q[2]; else if (/[A-Za-z]{2}/.test(k)) miss.push(k); } } if (v) for (var n in v) o = o.replace('{' + n + '}', v[n]); return o; }
   function spans(o) { return o.split(' ').map(function (w) { var e = D.createElement('span'); e.textContent = w; return e; }); }
   function fill(e, nodes) { e.textContent = ''; nodes.forEach(function (n, i) { if (i) e.append(' '); e.append(n); }); }
   function lines(e, o) { e.textContent = ''; o.split('|').forEach(function (s, i) { if (i) e.append(D.createElement('br'), ' '); e.append(s); }); }
   function mark(e) { e.lang = lang; }
+  /* a label in a drawing stays inside its box: smaller first, then two lines */
+  function label(t, b) {
+    var room = +b.getAttribute('x') + +b.getAttribute('width') - +t.getAttribute('x') - 5, h = +b.getAttribute('height'), f = +t.getAttribute('font-size'), s = t.textContent, ty = +t.getAttribute('y') - b.getAttribute('y'), W = function () { return t.getComputedTextLength(); }; if (!f || room < 0 || ty < 0 || ty > h || !W() || W() <= room) return;
+    var set = function (z) { t.setAttribute('font-size', z); }; if (W() * .85 <= room) return set(f * room / W());
+    var a = s.split(' '), best = 0, bw = 1e9; if (h >= 34 && a.length > 1) { for (var i = 1; i < a.length; i++) { t.textContent = a.slice(0, i).join(' '); var w1 = W(); t.textContent = a.slice(i).join(' '); w1 = Math.max(w1, W()); if (w1 < bw) { bw = w1; best = i; } } t.textContent = ''; [a.slice(0, best), a.slice(best)].forEach(function (q, i) { var e = D.createElementNS('http://www.w3.org/2000/svg', 'tspan'); e.setAttribute('x', t.getAttribute('x')); if (i) e.setAttribute('dy', '1.3em'); e.textContent = q.join(' '); t.append(e); }); if (bw > room) set(Math.max(6.5, f * room / bw)); } else { t.textContent = s; set(Math.max(6.5, f * room / W())); }
+  }
   function words(root) {
     [].forEach.call(root.querySelectorAll('h1,h2,h3,b,p'), function (e) { if (e.closest('[data-en]') || !e.querySelector('br')) return; if ([].some.call(e.children, function (c) { return c.tagName !== 'BR'; })) return; var k = norm(e.innerHTML.replace(/\s*<br\s*\/?>\s*/g, '|').replace(/&amp;/g, '&')), o = T(k); if (o !== k) { lines(e, o); mark(e); } });
-    var w = D.createTreeWalker(root, 4, { acceptNode: function (n) { var p = n.parentElement; return !n.data.trim() || p.closest('script,style,svg,[data-en],[data-no]') || (p.lang === lang && p !== R) ? 2 : 1; } }), n, l = []; while ((n = w.nextNode())) l.push(n);
-    l.forEach(function (n) { var o = T(n.data); if (o !== norm(n.data)) { n.data = (/^\s/.test(n.data) ? ' ' : '') + o + (/\s$/.test(n.data) ? ' ' : ''); mark(n.parentElement); } });
+    var w = D.createTreeWalker(root, 4, { acceptNode: function (n) { var p = n.parentElement; return !n.data.trim() || p.closest('script,style,[data-en],[data-no]') || (p.closest('svg') && !p.closest('.body')) || (p.lang === lang && p !== R) ? 2 : 1; } }), n, l = []; while ((n = w.nextNode())) l.push(n);
+    l.forEach(function (n) { var o = T(n.data); if (o !== norm(n.data)) { n.data = (/^\s/.test(n.data) ? ' ' : '') + o + (/\s$/.test(n.data) ? ' ' : ''); var p = n.parentElement, sv = p.tagName === 'text' && p.previousElementSibling; mark(p); if (sv && sv.tagName === 'rect') label(p, sv); } else if (/[A-Za-z]{2}/.test(o) && n.parentElement.closest('.body')) n.parentElement.lang = 'en'; });
     [].forEach.call(root.querySelectorAll('[alt],[aria-label],[placeholder],[title]'), function (e) { if (e.closest('[data-en]')) return; ['alt', 'aria-label', 'placeholder', 'title'].forEach(function (a) { var v = e.getAttribute(a); if (v && /[A-Za-z]{2}/.test(v)) { var o = T(v); if (o !== norm(v)) e.setAttribute(a, o); } }); });
   }
   function apply() {
@@ -51,8 +58,8 @@
       var h = D.querySelector('.o h1'); if (h) { var q = L['#h1']; h.setAttribute('aria-label', q.join(' ')); var bs = h.querySelectorAll('b'); q.forEach(function (s, i) { bs[i].textContent = s; }); mark(h); [].forEach.call(bs, mark); }
       var y = D.querySelector('.say h2'); if (y) { var o = L['#say'], a = o.indexOf('['), z = o.indexOf(']'), M = D.createElement('span'), S = function (s) { return s.trim() ? spans(s.trim()).map(function (e) { e.className = 'w'; return e; }) : []; }; M.className = 'w ms'; M.textContent = o.slice(a + 1, z); var tail = o.slice(z + 1), glue = /^[,.;]/.exec(tail); if (glue) { tail = tail.slice(1); M.textContent += glue[0]; } fill(y, S(o.slice(0, a)).concat(M, S(tail))); mark(y); [].forEach.call(y.children, mark); }
       var d = D.querySelector('.ld0'); if (d) { var s = norm(d.textContent), t = T(s); if (t !== s) { fill(d, spans(t)); mark(d); [].forEach.call(d.children, mark); } }
-      /* the long read of a case study is in English, and the page says so */
-      var B = D.querySelector('.body'), G = D.querySelector('.gal'); if (B) { B.setAttribute('data-en', ''); B.lang = 'en'; [].forEach.call(D.querySelectorAll('.gal img'), function (i) { i.alt = T(i.alt); }); B.before(note(B)); }
+      /* a case study: the short read is translated in full. The longer paragraphs of the full story stay in English, and the page says so there */
+      var B = D.querySelector('.body'); if (B) { var nt = note(B); nt.hidden = ready; (B.querySelector('.cx') || B).prepend(nt); }
       words(D.body); D.title = T(D.title);
     }
     bar();
@@ -65,9 +72,9 @@
   }
   async function auto(B, tell) {
     var t = await Translator.create({ sourceLanguage: 'en', targetLanguage: lang, monitor: function (m) { m.addEventListener('downloadprogress', function (e) { tell(e.loaded * .3); }); } });
-    var n, l = [], w = D.createTreeWalker(B, 4, { acceptNode: function (n) { return /[A-Za-z]{2}/.test(n.data) && !n.parentElement.closest('script,style') ? 1 : 2; } }), seen = {}; while ((n = w.nextNode())) l.push(n);
-    for (var i = 0; i < l.length; i++) { var k = norm(l[i].data); if (/^(HPE|PwC|RCMS|IndiGo|Viatris|SAP|Incture|Murphy Oil|Baker Hughes|Cherrywork ITM|Power BI|Figma|Excel|WhatsApp|The Hub)$/.test(k)) continue; seen[k] = seen[k] || await t.translate(k); l[i].data = (/^\s/.test(l[i].data) ? ' ' : '') + seen[k] + (/\s$/.test(l[i].data) ? ' ' : ''); if (i % 12 === 0) tell(.3 + .7 * i / l.length); }
-    B.lang = lang; dispatchEvent(new Event('resize'));
+    var n, l = [], w = D.createTreeWalker(B, 4, { acceptNode: function (n) { return /[A-Za-z]{2}/.test(n.data) && n.parentElement.closest('[lang]').lang === 'en' && !n.parentElement.closest('script,style,.ix') ? 1 : 2; } }), seen = {}; while ((n = w.nextNode())) l.push(n);
+    for (var i = 0; i < l.length; i++) { var k = norm(l[i].data); if (/^(HPE|PwC|RCMS|IndiGo|Viatris|SAP|Incture|Murphy Oil|Baker Hughes|Cherrywork ITM|Power BI|Figma|Excel|WhatsApp|The Hub)$/.test(k)) continue; seen[k] = seen[k] || await t.translate(k); l[i].data = (/^\s/.test(l[i].data) ? ' ' : '') + seen[k] + (/\s$/.test(l[i].data) ? ' ' : ''); l[i].parentElement.lang = lang; if (i % 12 === 0) tell(.3 + .7 * i / l.length); }
+    dispatchEvent(new Event('resize'));
   }
 
   /* ---- the two controls ---- */
@@ -100,5 +107,5 @@
   function sync() { var c = okC(get('sk-color')) || 'Mint', l = okL(get('sk-lang')) || 'en'; if (c !== color) paint(c); if (l !== lang) location.reload(); }
   addEventListener('pageshow', function (e) { if (e.persisted) sync(); }); addEventListener('storage', function (e) { if (/^sk-(lang|color)$/.test(e.key || '')) sync(); });
   addEventListener('message', function (e) { if (e.data && e.data.from === 'sk-prefs') { var c = okC(e.data.c); if (c && c !== color) paint(c); } });
-  window.SKP = { T: T, apply: apply, get pal() { return P; }, get lang() { return lang; }, miss: miss, own: own, PS: PS, con: con };
+  window.SKP = { T: T, apply: apply, get pal() { return P; }, get lang() { return lang; }, get short() { return ready; }, miss: miss, own: own, PS: PS, con: con };
 })();
