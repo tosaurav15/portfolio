@@ -97,18 +97,20 @@ export function Hero(O) {
   const $ = s => O.querySelector(s), paper = $('.paper'), h1 = $('h1'), h2 = $('.h2'), f2 = $('.f2'), d = $('.d'), wall = Wall(O, { speed: -5.5, hoverSpeed: -1.2, block: e => onFace(e) }); let t = 0, u = 0, on = false, n = 0, sum = 0, done = false; const plain = !document.createElement('canvas').getContext('webgl');
   /* no WebGL: the photo itself stands there */
   if (plain) Object.assign(paper.style, { background: 'url(me.webp) 0 0/100% 100%', mask: 'none', webkitMask: 'none', opacity: 1, transition: 'opacity .2s' });
-  const dots = (plain ? Photo : Dots)(O, $('.dots'), { loose: .5, spread: .55, fit: (W, H, tall) => { const S = tall ? Math.min(H * .56, W * 1.14) : Math.min(H * .9, W * .44), b = [S, W * .5 - .416 * S, H - S * (tall ? .97 : .95)]; Object.assign(paper.style, { left: b[1] + 'px', top: b[2] + 'px', height: S + 'px', width: S * .92 + 'px' }); return b; } });
+  /* the place of the face is known before the dots arrive, so its outline can wait there */
+  const fit = (W, H, tall) => { const S = tall ? Math.min(H * .56, W * 1.14) : Math.min(H * .9, W * .44), b = [S, W * .5 - .416 * S, H - S * (tall ? .97 : .95)]; Object.assign(paper.style, { left: b[1] + 'px', top: b[2] + 'px', height: S + 'px', width: S * .92 + 'px' }); return b; };
+  const dots = (plain ? Photo : Dots)(O, $('.dots'), { loose: .5, spread: .55, fit });
   function onFace(e) { if (!dots.box) return false; const r = O.getBoundingClientRect(), [x, y, S] = dots.box, a = (e.clientX - r.left - x) / S, v = (e.clientY - r.top - y) / S; return dots.exit < .1 && v > 0 && Math.abs(a - .416) < (v > .6 ? .36 : .15); }
   /* a press beside an open color or language panel only closes the panel */
   let shut = false; addEventListener('pointerdown', () => { shut = !!document.querySelector('.pf'); }, true);
   O.addEventListener('click', e => { if (e.target.closest('.nav') || wall.moved > 6) return; if (shut) { e.preventDefault(); e.stopPropagation(); return; } if (onFace(e)) { e.preventDefault(); dots.burst(e.clientX, e.clientY); } }, true);
   addEventListener('sk-color', dots.recolor);
   const line = (e, v, y) => { e.style.opacity = v; e.style.visibility = v > .01 ? '' : 'hidden'; if (y != null) e.style.transform = `translateY(${y}px)`; };
-  const H = { wall, dots, layout() { wall.layout(); if (dots.ready) dots.layout(); if (RM) H.still(); }, still() { $('.view').style.opacity = 1; wall.place(9); if (dots.ready) { dots.still(); paper.style.opacity = 1; } },
+  const H = { wall, dots, layout() { wall.layout(); fit(O.clientWidth, O.clientHeight, O.clientHeight > O.clientWidth); if (dots.ready) dots.layout(); if (RM) H.still(); }, still() { $('.view').style.opacity = 1; wall.place(9); if (dots.ready) { dots.still(); paper.style.opacity = 1; } },
     step(v, dt) {
       if (RM) { const k = v > .5 ? 1 : 0; line(h1, 1 - k); line(d, 1 - k); line(h2, k); f2.style.opacity = k; $('.dots').style.opacity = paper.style.opacity = 1 - k; return; } u = v; t += dt; const p = clamp(u / 1.1); wall.open = ease(clamp(p / .7)) * .22; wall.step(t, dt); $('.view').style.opacity = .45 + .55 * ease(clamp((t - .6) / 1.8));
       const k = clamp((p - .4) / .16); line(h1, 1 - clamp((p - .08) / .2)); line(d, 1 - clamp((p - .04) / .14)); line(h2, k, ((1 - k) * 24).toFixed(1)); f2.style.opacity = k;
-      if (!on) return; dots.exit = clamp((p - .03) / .6); dots.alpha = 1 - clamp((p - .36) / .2); if (dots.alpha > 0) dots.step(t, dt); dots.draw(t); paper.style.opacity = (dots.calm * dots.alpha * (plain ? 1 : .97)).toFixed(3);
+      if (!on) { if (!plain) paper.style.opacity = .5; return; } dots.exit = clamp((p - .03) / .6); dots.alpha = 1 - clamp((p - .36) / .2); if (dots.alpha > 0) dots.step(t, dt); dots.draw(t); paper.style.opacity = Math.max(dots.calm * dots.alpha * (plain ? 1 : .97), plain ? 0 : .5 * (1 - clamp(t / 1.2))).toFixed(3);
       /* a device that can't keep up gets softer dots, not a slower page */
       if (!done && t > 3 && dt < .12) { sum += dt; if (++n === 45) { if (sum / n > .024) done = !dots.slower(); else done = true; n = sum = 0; } } } };
   dots.load.then(() => { if (RM) return H.still(); dots.start(); t = 0; on = true; }); line(h2, 0); return H;
