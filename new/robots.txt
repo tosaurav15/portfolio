@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /portfolio/stories/
+Sitemap: https://tosaurav15.github.io/portfolio/sitemap.xml

@@ -134,6 +134,11 @@ body{font-weight:400;background:#fff}h1,h2,.an,.cl{font-weight:800;letter-spacin
 /* fingers need room */
 @media (max-aspect-ratio:1/1){.sw button{min-height:44px}.fl2 a:not(.cta){padding:10px 0}.fl2{padding-bottom:78px}}
 .wn{display:flex;align-items:center;gap:20px}.wl0{color:inherit;text-underline-offset:.25em;padding:12px 0}.wl0:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* phones: each part has its own upright still (D-170) */
+.part picture{display:block}@media (max-width:559px){.part img{aspect-ratio:4/5;object-position:50% 50%!important}}
+/* phones: every product screen in the strip fits the screen, whole (D-170) */
+@media (max-width:559px){.gal{scroll-snap-type:x proximity}.gal .it{scroll-snap-align:center}.gal .tr.fit{align-items:center;gap:14px}.gal .tr.fit .it{height:auto}.gal .tr.fit .it img{height:auto;width:auto;max-width:calc(100vw - 2*var(--m) - 26px);max-height:62vh}}
 .ph{display:block;overflow:hidden;height:100%;aspect-ratio:600/1300;border-radius:clamp(14px,1.8vw,24px);box-shadow:0 0 0 1px var(--ln);background:#F4F3F8}.gal .ph img,.ph img{display:block;height:auto;max-width:none;border-radius:0;box-shadow:none}.gal.fs0{background:none;padding:2px 0 0;margin-right:calc(var(--m)*-1)}.gal.fs0 .tr{padding:1px var(--m) 4px 1px;gap:clamp(16px,2vw,30px);align-items:flex-start}.fs0 figure{margin:0;width:clamp(210px,min(19vw,38vh),290px);flex:none}.fs0 .ph{height:auto}.fs0 figcaption{font-size:16px;line-height:1.42;color:var(--mu);margin-top:14px}.fs0 figcaption b{display:block;color:var(--ink)}.bd1 button{background:#fff!important;box-shadow:inset 0 0 0 1px var(--ln)}.bd1+.keep{margin-top:clamp(40px,7vh,72px)}@media(max-width:760px){.bd1 button{overflow-x:auto!important;perspective:none;padding:8px;touch-action:pan-x pan-y}.bd1 .gx,.bd1 img{width:1050px!important;max-width:none}.fs0 figure{width:62vw;max-width:250px}[data-story="indigo"] .md.pt{grid-template-columns:minmax(0,1fr)}[data-story="indigo"] .md.pt .pn{max-width:none}}
 
 /* language and color, on every page */
