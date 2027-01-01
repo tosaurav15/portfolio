@@ -54,9 +54,8 @@
   }
   function apply() {
     if (L) {
-      /* three places where the words are set one by one */
-      var h = D.querySelector('.o h1'); if (h) { var q = L['#h1']; h.setAttribute('aria-label', q.join(' ')); var bs = h.querySelectorAll('b'); q.forEach(function (s, i) { bs[i].textContent = s; }); mark(h); [].forEach.call(bs, mark); }
-      var y = D.querySelector('.say h2'); if (y) { var o = L['#say'], a = o.indexOf('['), z = o.indexOf(']'), M = D.createElement('span'), S = function (s) { return s.trim() ? spans(s.trim()).map(function (e) { e.className = 'w'; return e; }) : []; }; M.className = 'w ms'; M.textContent = o.slice(a + 1, z); var tail = o.slice(z + 1), glue = /^[,.;]/.exec(tail); if (glue) { tail = tail.slice(1); M.textContent += glue[0]; } fill(y, S(o.slice(0, a)).concat(M, S(tail))); mark(y); [].forEach.call(y.children, mark); }
+      /* places where the words are set one by one */
+      [['.o h1', '#h1'], ['.o .h2', '#h2']].forEach(function (a) { var h = D.querySelector(a[0]), q = L[a[1]]; if (!h) return; if (h.tagName === 'H1') h.setAttribute('aria-label', q.join(' ')); var bs = h.querySelectorAll('b'); q.forEach(function (s, i) { bs[i].textContent = s; }); mark(h); [].forEach.call(bs, mark); });
       var d = D.querySelector('.ld0'); if (d) { var s = norm(d.textContent), t = T(s); if (t !== s) { fill(d, spans(t)); mark(d); [].forEach.call(d.children, mark); } }
       /* a case study: the short read is translated in full. The longer paragraphs of the full story stay in English, and the page says so there */
       var B = D.querySelector('.body'); if (B) { var nt = note(B); nt.hidden = ready; (B.querySelector('.cx') || B).prepend(nt); }
