@@ -1,3 +1,4 @@
+if(window.__pf==null)window.__pf=1.35;document.documentElement.appendChild(Object.assign(document.createElement('style'),{textContent:'@media (max-width:820px){.f-month .sc{box-sizing:border-box}}'}));
 /* A story inside a page. 'scene': the people act a chapter, without words, for as long as the page wants it.
    'play': the whole story, with its own words and controls. */
 (function(){
